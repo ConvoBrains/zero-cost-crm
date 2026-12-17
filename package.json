@@ -21,7 +21,15 @@
     "ci": "npm run lint && npm run format:check && npm run test && npm run build",
     "db:migrate": "node scripts/db-migrate.mjs",
     "stage:backfill": "tsx scripts/stage-auto-move-backfill.ts",
-    "start": "NODE_ENV=production tsx server/index.ts"
+    "start": "NODE_ENV=production tsx server/index.ts",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "oxlint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css,html}": "prettier --write"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1156.0",
@@ -55,6 +63,8 @@
     "@types/swagger-ui-express": "^4.1.8",
     "@vitejs/plugin-react": "^6.1.2",
     "concurrently": "^10.0.6",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "oxlint": "^1.89.0",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.2",
