@@ -30,7 +30,9 @@ npm test                  # unit tests
 npm run ci                # lint + format:check + unit + build
 ```
 
-**Format:** Prettier is the project formatter (see `.prettierrc`). Run `npm run format` before you push. Local `npm run ci` includes `format:check`. GitHub Actions does not yet run `format:check` in the unit job (workflow update pending); until then, treat format check as required for local and PR readiness.
+**Format:** Prettier is the project formatter (see `.prettierrc`). Run `npm run format` before you push.
+
+**Pre-commit hooks:** Husky runs lint-staged on staged files (oxlint --fix and Prettier) before each commit. Hooks install automatically on `npm install` via the `prepare` script; bypass them only in an emergency with `git commit --no-verify`. Local `npm run ci` includes `format:check`. GitHub Actions does not yet run `format:check` in the unit job (workflow update pending); until then, treat format check as required for local and PR readiness.
 
 ---
 
